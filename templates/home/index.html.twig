@@ -1,0 +1,20 @@
+{# templates/home/index.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Our Store{% endblock %}
+
+{% block body %}
+<h1 class="mb-4">Nos Produits</h1>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <span class="badge bg-primary mb-2">Électronique</span>
+                <h5 class="card-title">Casque Sans Fil</h5>
+                <p class="card-text fw-bold text-success">79,99 €</p>
+                <a href="#" class="btn btn-outline-primary">Voir Détails</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

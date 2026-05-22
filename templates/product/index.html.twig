@@ -1,0 +1,28 @@
+{# templates/product/index.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos Produits{% endblock %}
+
+{% block body %}
+<h1 class="mb-4">Nos Produits</h1>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for product in products %}
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                {% if product.category %}
+                <span class="badge bg-primary mb-2">{{ product.category.name }}</span>
+                {% endif %}
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text fw-bold text-success">{{ product.price | number_format(2, ',', ' ') }} €</p>
+                <a href="{{ path('app_product_detail', {id: product.id}) }}" class="btn btn-outline-primary">
+                    Voir Détails
+                </a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p>Aucun produit disponible.</p>
+    {% endfor %}
+</div>
+{% endblock %}
